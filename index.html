@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1e2b28">
 <title>Read the Line: rugby decision trainer</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Read the Line">
+<meta name="theme-color" content="#1e2b28">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADVklEQVR4Xu3dPW4TYRiF0QmiYBWprYQ09DTshmyITbAGGnqaoCgV66BEyMixlIyZO38ef+85FRL22OK7eSZSSHJ1fbvr4DVv/LPQxzgwDnLKgXKQUw6Ug5xyoBzklAPlIKccKAc55UA5yCkHykFuK+XY3d3s7m7y9z8zb+PYVsbBBhkHPucgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SD3Nn/KXz++fxv3RM7lw8dP6Uu7reC2Qk45UA5yykGvq4387PP9t7s9PTye96y8jWPKgc85yCkHykFOOVAOcsqBcgzz9f7XsAeWoBzPfn5513X28cw4/tkvY+/4z5UZBz7nOOllKsSj65Sj/yZiH9VvK6cXUHwf1cfBCaXHMSQMQx7TqrrjGH7qwx/ZmKLjSM87fXwbio6DISqOY1wGxj3ropUbx5QznvLcS1RrHNNPd/oVLkihccx1rnNdZ/sKjYNUlXHM++E+79U2q8Q4ljjLJa65Ne2PY7lTXO7KG9H+OBit8XEs/cG99PXPq+VxrHNy67zKWTQ7jjXPbM3XWlOz42C6Nsex/ofy+q+4ggbHca5zOtfrLmfkD6ndsveff0dvr+9Q0+u0p8FyMBfjoJdxYBzklAPlIKccKAc55UA5yCkHykFOOVAOcsqBcpBTDpSDnHKgHOSUA+UgpxwoBznlQDnIKQfKQU45UA5yyoFykFMOlIOccqAc5JQD5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw56NfibmoY7/Yu3Dn9b9lc21S3H8F/JNvyRjalYjhGHvX9KtYSUK8eIZRxMee4lqjWO6ac7/QoXpNY4iBQax1wf9HNdZ/uqjGPeE533aptVZRyMYBz0KjGOJe4CS1xza0qMg3GMg9q3FcZRDpSDnHJQuxxLfKl9iWtujXJQuxyMU6Uc894F5r3aZlUZx4z/ya/IMrqu0jhIFSrHLPGok42K5ZhyulOee4kqfmvC/oyjr7lXm8VerdvKseHnPfyRjalYjoPDqb9akbKbOCg9jpcr2d3ddF339PDYWAPGqXtb4b+Mg17GgXGQUw56XV3f7vzz8CrlwOcc5JQD5SCnHCgHOeVAOcgpB8pBTjlQDnLKgXKQUw6Ug9wfrC6NSAwgqC0AAAAASUVORK5CYII=">
 <meta name="claude:search" content="A first-person 3D rugby decision-making trainer that runs in the browser. You play reps at match speed against simulated defenders and decide whether to pass, carry, dummy or tackle, then get graded on whether your call would actually have worked. Includes 2 on 1, pod read, 3 on 2 and last-defender drills with live, freeze and blackout modes, replays and per-read stats. Similar to a sports vision or perceptual training simulator.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='13' ry='8' transform='rotate(-35 16 16)' fill='%23f2c230'/%3E%3C/svg%3E">
 <style>
@@ -122,6 +128,7 @@ button{cursor:pointer}
 .play .meta{display:flex;gap:14px;margin-top:8px;font-size:13px;color:var(--chalk)}
 .play .meta kbd{font:700 12px var(--cond);border:1px solid var(--faint);border-radius:4px;padding:1px 5px;margin-right:4px}
 .links{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.tip{margin:6px 0 20px;color:var(--chalk);font-size:14px;max-width:560px;border-left:3px solid var(--bib);padding-left:10px}
 .foot{margin-top:26px;color:var(--dim);font-size:13px;max-width:560px}
 
 #brief .card,#summary .card{max-width:620px}
@@ -290,6 +297,7 @@ dialog::backdrop{background:rgba(8,12,11,.6);backdrop-filter:blur(3px)}
     <div class="wrap">
       <div class="brand"><h1>Read the line</h1></div>
       <p class="lede">Decision reps at match speed, from your own eyes. <span>No ball, no opposition, no field required.</span></p>
+      <p class="tip" id="iosTip" hidden>For full screen on iPhone, tap Share, then Add to Home Screen, and play from the icon.</p>
       <div class="topbar">
         <div><span class="seglabel">How you decide</span><div class="seg" id="modeSeg"><button data-v="live">Live</button><button data-v="freeze">Freeze</button><button data-v="blackout">Blackout</button></div></div>
         <div><span class="seglabel">Game speed</span><div class="seg" id="speedSeg"><button data-v="0.8">80%</button><button data-v="0.9">90%</button><button data-v="1">Match</button><button data-v="1.1">110%</button></div></div>
@@ -4945,7 +4953,20 @@ const R = (() => {
     const ang = Math.atan2(b[1] - a[1], b[0] - a[0]), s = 12;
     tc.beginPath(); tc.moveTo(b[0], b[1]); tc.lineTo(b[0] - s * Math.cos(ang - .5), b[1] - s * Math.sin(ang - .5)); tc.lineTo(b[0] - s * Math.cos(ang + .5), b[1] - s * Math.sin(ang + .5)); tc.fill();
   }
-  return {resize, begin, chip, edgeChip, groundArrow, get W() { return W }, get H() { return H }};
+  // A dashed line across the field at depth z (e.g. the advantage line), with a small label near the middle of the view
+  function groundLine(z, label) {
+    tc.save(); tc.strokeStyle = 'rgba(242,194,48,.6)'; tc.lineWidth = 2; tc.setLineDash([12, 9]); tc.beginPath();
+    let on = false, best = null;
+    for (let x = cam.x - 34; x <= cam.x + 34; x += .5) {
+      const [sx, sy, front] = R3.project(x, .03, z);
+      if (!front || sy < 0 || sy > H * 1.2) { on = false; continue }
+      on ? tc.lineTo(sx, sy) : tc.moveTo(sx, sy); on = true;
+      if (sx > W * .3 && sx < W * .7 && (!best || Math.abs(sx - W / 2) < Math.abs(best[0] - W / 2))) best = [sx, sy];
+    }
+    tc.stroke(); tc.restore();
+    if (best && label && best[1] < H * .9) { tc.font = `700 11px ${FONT}`; tc.textAlign = 'center'; tc.fillStyle = 'rgba(242,194,48,.85)'; tc.fillText(label, best[0] + 70, best[1] - 6) }
+  }
+  return {resize, begin, chip, edgeChip, groundArrow, groundLine, get W() { return W }, get H() { return H }};
 })();
 
 // ---------- Simulation core (DOM-free) ----------
@@ -4966,6 +4987,16 @@ function agent(o) {
 // Velocity-target kinematics with acceleration limits (accel falls off near top speed)
 function drive(a, tx, tz, dt) {
   const sp0 = hyp(a.vx, a.vz), tsp = hyp(tx, tz);
+  if (a.grip) {
+    // Split the change into speed (power to speed up, braking to slow) and direction (limited by grip on the turf)
+    const ux = sp0 > .3 ? a.vx / sp0 : tx / (tsp || 1), uz = sp0 > .3 ? a.vz / sp0 : tz / (tsp || 1);
+    const dvx = tx - a.vx, dvz = tz - a.vz, al = dvx * ux + dvz * uz, px = dvx - al * ux, pz = dvz - al * uz, pm = hyp(px, pz) || 1;
+    const lim = al > 0 ? a.acc * (1 - .55 * cl01(sp0 / a.vmax)) + 1 : a.dec;
+    const da = clamp(al, -lim * dt, lim * dt), kp = Math.min(1, a.grip * dt / pm);
+    a.vx += ux * da + px * kp; a.vz += uz * da + pz * kp;
+    const sp = hyp(a.vx, a.vz); if (sp > a.vmax) { a.vx *= a.vmax / sp; a.vz *= a.vmax / sp }
+    a.x += a.vx * dt; a.z += a.vz * dt; a.dist += hyp(a.vx, a.vz) * dt; return;
+  }
   // Speeding up in roughly the same direction is limited by power; braking or redirecting is quicker.
   const aligned = (tx * a.vx + tz * a.vz) >= .8 * tsp * sp0;
   const acc = tsp > sp0 && aligned ? a.acc * (1 - .55 * cl01(sp0 / a.vmax)) + 1 : a.dec;
@@ -5010,7 +5041,7 @@ function laneVel(W, a, lead, dx, dz, k = 1) {
 }
 function carryVel(W, a, speed = 8.1) {
   const dir = W.dir; let near = null, nd = 1e9;
-  for (const d of W.agents) if (d.team !== a.team && !d.beaten) { const dd = hyp(d.x - a.x, d.z - a.z); if (dd < nd && (d.z - a.z) * dir > -.6) { nd = dd; near = d } }
+  for (const d of W.agents) if (d.team !== a.team && !d.beaten && !d.ghost) { const dd = hyp(d.x - a.x, d.z - a.z); if (dd < nd && (d.z - a.z) * dir > -.6) { nd = dd; near = d } }
   let vx = 0;
   if (near && Math.abs(near.x - a.x) < 2.8 && nd < 9) vx = -Math.sign(near.x - a.x || (a.side || 1)) * 2.7 * cl01((9 - nd) / 5);
   return [vx, Math.sqrt(Math.max(0, speed * speed - vx * vx)) * dir];
@@ -5018,7 +5049,7 @@ function carryVel(W, a, speed = 8.1) {
 // Runner without the ball after the decision: pull up before the line (decoy) so nobody runs through a defender
 function decoyVel(W, a) {
   const dir = W.dir; let front = 1e9;
-  for (const d of W.agents) if (d.team !== a.team) front = Math.min(front, (d.z - a.z) * dir);
+  for (const d of W.agents) if (d.team !== a.team && !d.ghost) front = Math.min(front, (d.z - a.z) * dir);
   const v = front < 1.5 ? 0 : Math.min(hyp(a.vx, a.vz), 4 + front);
   return [a.vx * .5, v * dir];
 }
@@ -5068,17 +5099,20 @@ function ballPos(W) {
 function ballStep(W) {
   const f = W.ball.flight; if (!f) return;
   const [x, y, z, u] = ballPos(W), passer = A(W, f.from);
-  if (u > .12) for (const d of W.agents) if (d.team !== passer.team && y < 2.15 && hyp(d.x - x, d.z - z) < PHYS.intercept) return finish(W, {kind: 'intercept', by: d.id});
+  if (DRILLS[W.drill].armTackles && !f.feed && f.smother == null) { const r = A(W, f.to); for (const d of W.agents) if (d.team === 'D' && hyp(d.x - r.x, d.z - r.z) < .9) f.smother = d.id }
+  if (u > .12) for (const d of W.agents) if (d.team !== passer.team && !d.ghost && y < 2.15 && hyp(d.x - x, d.z - z) < PHYS.intercept) return finish(W, {kind: 'intercept', by: d.id});
   if (u >= 1) {
     const r = A(W, f.to);
     W.ball.flight = null;
     if (f.forward) return finish(W, {kind: 'forward', on: r.id});
     if (hyp(r.x - f.x1, r.z - f.z1) > PHYS.catchR) return finish(W, {kind: 'dropped', on: r.id});
     W.ball.holder = r.id; if (r.id === W.me && W.caughtAt == null) W.caughtAt = W.t; W.log.push({t: W.t, e: 'catch', by: r.id});
+    if (f.smother != null) return finish(W, {kind: 'tackle', by: f.smother, on: r.id});
+    if (DRILLS[W.drill].armTackles && !f.feed) for (const d of W.agents) if (d.team === 'D' && hyp(d.x - r.x, d.z - r.z) < 1.5) return finish(W, {kind: 'tackle', by: d.id, on: r.id});
   }
 }
 function finish(W, o) {
-  if (W.outcome) return; o.t = W.t; W.outcome = o;
+  if (W.outcome) return; o.t = W.t; const who = o.on ?? o.by; if (who != null && W.agents[who]) o.z = W.agents[who].z; W.outcome = o;
   W.endAt = W.t + (o.kind === 'break' ? .85 : o.kind === 'tackle' ? .95 : .45);
   if (o.kind === 'tackle') W.contact = {t0: W.t, by: o.by, on: o.on};
   W.log.push({t: W.t, e: 'outcome', kind: o.kind});
@@ -5092,7 +5126,17 @@ function resolve(W) {
     if (!d.beaten && (h.z - d.z) * dir > .85) d.beaten = true;
     if (d.beaten) continue;
     all = false;
-    if (hyp(h.x - d.x, h.z - d.z) < PHYS.tackle) return finish(W, {kind: 'tackle', by: d.id, on: h.id});
+    const dd = hyp(h.x - d.x, h.z - d.z);
+    if (DRILLS[W.drill].armTackles) {
+      // Arm's length: body contact always ends it; otherwise it is decided as you pass him.
+      // Within ~.9 m sideways he wraps you up, further out he only gets an arm on you and you are gone.
+      if (d.missed) continue;
+      if (dd < .75) return finish(W, {kind: 'tackle', by: d.id, on: h.id});
+      const rel = (h.z - d.z) * dir, prev = d.relZ ?? rel; d.relZ = rel;
+      if (prev < 0 && rel >= 0) { if (Math.abs(h.x - d.x) < .88) return finish(W, {kind: 'tackle', by: d.id, on: h.id}); d.missed = true }
+      continue;
+    }
+    if (dd < PHYS.tackle) return finish(W, {kind: 'tackle', by: d.id, on: h.id});
   }
   if (all) return finish(W, {kind: 'break', by: h.id});
   if (W.t > 7.5) finish(W, {kind: 'held'});
@@ -5358,6 +5402,108 @@ DRILLS.threeTwo = {
   freezeDist: W => hyp(A(W, 0).x - A(W, 3).x, A(W, 0).z - A(W, 3).z)
 };
 
+// Step & time: off the ruck into a set line. Pick a line, then time a step (or put your support through).
+// The window comes out of the physics: defenders react ~.24 s late, and a defender's ability to re-track
+// depends on how fast he is coming forward. Step too early and he re-adjusts; too late and you are in his arms.
+DRILLS.step = {
+  id: 'step', title: 'Step & Time · Off the Ruck', role: 'attack', short: 'Step', fromRuck: true, gainline: 0, armTackles: true,
+  pictures: {
+    square: {name: 'Square marker', read: 'He came square with no shade, so it was all timing: step once he is too close to re-track. Stepping back inside runs into the guard unless you ran a wider line.'},
+    shadeOut: {name: 'Marker sits outside', read: 'He shaded onto your outside shoulder and chopped his feet. His inside shoulder was open: step back in, provided your line kept you off the guard.'},
+    shadeIn: {name: 'Marker rushes your inside', read: 'He came hard on your inside shoulder and their outside man stayed on your support. Step out into the space he left.'},
+    double: {name: 'Outside man jams in', read: 'Their outside defender shot in on you and left your support. Draw both, then put your support through the hole.'}
+  },
+  options: [{id: 'left', key: 'q', label: 'Step left', hint: 'off your right foot'}, {id: 'pass', key: 'w', label: 'Pass', hint: 'put him through'}, {id: 'right', key: 'e', label: 'Step right', hint: 'off your left foot'}],
+  keyDef: 4, freezeRef: 4,
+  setup(r, lvl, opts = {}) {
+    const s = r() < .5 ? -1 : 1, pics = ['square', 'shadeOut', 'shadeIn', 'double'], pic = pics[Math.floor(r() * pics.length)];
+    const union = opts.code === 'union';
+    const p = {s, pic, union, Dz: union ? between(r, 1.1, 1.6) : between(r, 9.4, 10.4),
+      line: {square: 4.2, shadeOut: 2.9, shadeIn: 5.3, double: 3.8}[pic] + between(r, -.3, .3) + lvl * .25,
+      shade: {square: 0, shadeOut: 1, shadeIn: -.6, double: -.7}[pic] * between(r, .85, 1.15),
+      jamD: between(r, 6.8, 7.6), cruise: between(r, 6, 6.6), sw: between(r, 3.6, 4.2), lie: lvl > 1};
+    const mx = between(r, 4.2, 5.2);
+    const me = agent({id: 0, team: 'A', label: 'YOU', x: s * mx, z: union ? -6.2 : -3, vz: 2.2, grip: 9});
+    const nine = agent({id: 1, team: 'A', label: '9', x: -s * .2, z: -1.1, ghost: true, noTackle: true});
+    const S = agent({id: 2, team: 'A', label: 'SUPPORT', key: 'W', x: s * (mx + p.sw), z: me.z - 1.2, vz: 2, grip: 9});
+    const mk = (id, x, o = {}) => agent(Object.assign({id, team: 'D', kit: 'them', x: s * x, z: p.Dz + between(r, -.25, .25), crouch: .55, vmax: 7.4, grip: 13, react: PHYS.react - lvl * .02, stepReact: .31 - lvl * .03}, o));
+    const ds = [mk(3, 1.4, {react: .3, vmax: 6.8}), mk(4, mx + between(r, -.4, .4)), mk(5, mx + p.sw + between(r, -.6, 0)), mk(6, mx + p.sw + 4.4, {react: .4})];
+    // the ruck itself: two of ours and one of theirs over the ball, frozen
+    const rk = (id, x, z, team, look) => agent({id, team: 'R', kit: team, x, z, ghost: true, noTackle: true, beaten: true, ruck: true, lookAt: look, head: look});
+    const ruck = [rk(7, -.35, -.55, 'us', 0), rk(8, .35, -.5, 'us', 0), rk(9, 0, .55, 'them', PI)];
+    return {agents: [me, nine, S, ...ds, ...ruck], p, ball: {holder: 1, flight: null, preCatch: true}, dir: 1, sched: [{at: .12, fn: 'feed'}]};
+  },
+  human(W, a, inp) { return W.ball.holder === 0 ? humanCarry(W, a, inp) : [0, 3.6] },
+  // What a defender thinks you are doing: until he has seen the step, he tracks the line you were on.
+  seen(W, a) {
+    const me = A(W, 0), st = W.stepFrom;
+    if (!st || W.t >= st.t + a.stepReact) return me;
+    const u = W.t - st.t; return {x: st.x + st.vx * u, z: st.z + st.vz * u, vx: st.vx, vz: st.vz};
+  },
+  think(W, a) {
+    const p = W.p, s = p.s, me = A(W, 0), S = A(W, 2), go = W.fed != null && W.t > W.fed + .15, dec = W.decision;
+    if (a.ruck) return [0, 0];
+    switch (a.id) {
+      case 0: {
+        if (dec && (dec.opt === 'left' || dec.opt === 'right') && W.ball.holder === 0) {
+          const u = W.t - dec.t, dir = dec.opt === 'left' ? -1 : 1;
+          if (u < .26) { a.grip = 22; a.dec = 14; a.tw = 0; return [dir * 4.6, 4.8] }   // plant and cut: one hard foot, ~.2 s to get sideways
+          if (u < .6) { a.grip = 13; a.dec = 8.5; return [dir * .3, 7.4] }   // straighten through the gap
+          a.grip = 9; return [0, 8.1];        // drive through
+        }
+        if (W.ball.holder !== 0) return W.decision ? decoyVel(W, a) : [0, 3.8];
+        return [0, p.cruise];
+      }
+      case 1: return [0, 0];
+      case 2: { // support: holds width off your shoulder, straightens as you approach the line
+        const f = W.ball.flight;
+        if (f && f.to === 2) return [a.vx, a.vz];
+        if (W.ball.holder === 2) return [0, 7.8];
+        if (dec) return decoyVel(W, a);
+        if (!go) return [0, 2];
+        return laneVel(W, a, me, s * p.sw, -1.2);
+      }
+    }
+    if (!go) return [0, 0];
+    const r = defReact(W, a); if (r) return r;
+    const T = W.t - W.fed, you = this.seen(W, a), dYou = hyp(you.x - a.x, you.z - a.z), stepSeen = W.stepFrom && W.t >= W.stepFrom.t + a.stepReact;
+    a.tw = 0;
+    // forward speed ramps up off the line; a defender who chops his feet near contact slows down
+    const fwd = (v, chop) => -v * (chop && dYou < 4.5 ? mix(.45, 1, cl01((dYou - 2) / 2.5)) : 1);
+    const track = (tx, v, chop, lat = 5.4) => [clamp((tx - a.x) * 3, -lat, lat), fwd(v, chop)];
+    if (a.id === 3) { // guard: protects the ruck side, comes across if you step back towards him
+      if (stepSeen && hyp(me.x - a.x, me.z - a.z) < 4.2 && Math.abs(me.x - a.x) < 3) return mark(a, me, 6);
+      return track(s * 1.4 + clamp((you.x - s * 1.4) * .25, -1, 1), 2.6, false, 3.5);
+    }
+    if (a.id === 4) { // your marker
+      if (p.pic !== 'double' && dYou < 6.5) cue(W, p.pic);
+      if (stepSeen) return dYou < 2.6 ? pursue(a, me, 6.4) : mark(a, me, 6);   // re-square onto your new line, then close
+      if (dYou < 2.2) return pursue(a, you, 6.4);   // closing on where he thinks you are
+      if (p.lie && p.shade) a.tw = -Math.sign(p.shade) * s * .5;   // Elite: shoulders show the other side
+      return track(you.x + s * p.shade, p.line, p.pic !== 'shadeIn');
+    }
+    if (a.id === 5) { // their outside man: on your support unless you run at him, or he jams
+      if (p.pic === 'double' && !a.jam && hyp(me.x - a.x, me.z - a.z) < p.jamD) { a.jam = W.t; cue(W, 'double') }
+      const jam = a.jam != null, onYou = Math.abs(you.x - a.x) < 2.2;
+      if (jam || onYou) { a.tw = twTo(a, me, .5); return hyp(me.x - a.x, me.z - a.z) < 2.5 ? pursue(a, me, 6) : mark(a, me, jam ? 5.6 : 5.2) }
+      // you stepped towards him: he leaves your support and slides in (in time only if you stepped early)
+      if (stepSeen && W.stepDir === s && Math.abs(me.x - a.x) < 4.5) return pursue(a, me, 6.6);
+      return track(S.x - s * .45, p.line - .2, false);
+    }
+    // edge: sits on an imagined wider attacker, covers if it goes wide
+    return track(S.x + s * 4.2, p.line - .6, false, 4);
+  },
+  act(W, id) {
+    const me = A(W, 0);
+    W.decision = {opt: id, t: W.t};
+    if (id === 'pass') { declare(W, 'pass'); schedulePass(W, 0, 2, PHYS.releaseShort) }
+    else { declare(W, 'step'); W.stepDir = id === 'left' ? -1 : 1; W.stepFrom = {t: W.t, x: me.x, z: me.z, vx: me.vx, vz: me.vz} }
+  },
+  success: (W, o) => o.kind === 'break',
+  poi: W => [A(W, 4), A(W, 5), A(W, 2), A(W, 3)],
+  freezeDist: W => hyp(A(W, 0).x - A(W, 4).x, A(W, 0).z - A(W, 4).z)
+};
+
 // Last defender: you defend a 2v1. Read the carrier: real pass, dummy, or a support line he cannot use.
 DRILLS.defence = {
   id: 'defence', title: 'Last Defender · Read the 2v1', role: 'defence', short: 'Defence',
@@ -5434,7 +5580,7 @@ DRILLS.defence = {
 function makeWorld(drill, seed, lvl = 1, opts = {}) {
   const D = DRILLS[drill], r = mulberry(seed);
   const base = D.setup(r, lvl, opts);
-  const W = Object.assign({drill, seed, lvl, t: 0, me: 0, human: true, decision: null, declared: null, sched: [], log: [], outcome: null, cueT: null, passed: null, fed: drill === 'pod' ? null : 0, contact: null}, base);
+  const W = Object.assign({drill, seed, lvl, t: 0, me: 0, human: true, decision: null, declared: null, sched: [], log: [], outcome: null, cueT: null, passed: null, fed: D.fromRuck || drill === 'pod' ? null : 0, contact: null}, base);
   W.sched = base.sched || [];
   W.dirOf = null;
   return bind(W);
@@ -5450,7 +5596,7 @@ function canDecide(W) {
   if (W.decision || W.outcome) return false;
   if (D.role === 'defence') return W.t >= .6 && W.ball.holder === 1 && !W.ball.flight;
   if (W.ball.holder !== 0 || W.ball.flight) return false;
-  return W.drill === 'pod' ? W.caughtAt != null && W.t >= W.caughtAt + .12 : W.t >= .45;
+  return W.drill === 'pod' || D.fromRuck ? W.caughtAt != null && W.t >= W.caughtAt + .12 : W.t >= .45;
 }
 function timeline(W, every = .05, maxT = 7) {
   const w = clone2(W), D = DRILLS[w.drill], out = [];
@@ -5480,9 +5626,10 @@ const META = {
   twoOne: {name: 'Draw and pass', sub: '2 on 1 with the ball in your hands', read: 'The last defender. Fix him, then read his hips and feet. His shoulders can lie.', ref: 'to the defender'},
   pod: {name: 'Pod read', sub: 'First receiver off the 9, short runner and out the back', read: 'Their B defender, opposite your short runner. Hips turned in: go out the back. Hips out: hit the short runner. Your own marker sliding off you: dummy and keep it.', ref: 'to your marker'},
   threeTwo: {name: 'Find the channel', sub: '3 on 2 with you on the inside', read: 'Both defenders. Find which channel opens: yours, the middle runner’s, or the wide runner’s.', ref: 'to your marker'},
+  step: {name: 'Time your step', sub: 'Off the ruck into a set line: pick your line, then step or put your support through', read: 'Your marker. Where is he shading, and is he rushing or chopping his feet? Step to the shoulder he has left open once he is too close to re-track. If their outside man jams in on you, your support is free.', ref: 'to your marker'},
   defence: {name: 'Last defender', sub: 'You defend a 2 on 1', read: 'The ball carrier. A genuine passer slows and turns his hips to the runner. A dummy keeps his speed and his hips square. Check where his support is too.', ref: 'to the carrier'}
 };
-const ORDER = ['twoOne', 'pod', 'threeTwo', 'defence'];
+const ORDER = ['twoOne', 'pod', 'threeTwo', 'step', 'defence'];
 const OUTCOME = {break: 'Line break', tackle: 'Tackled', intercept: 'Intercepted', forward: 'Forward pass', dropped: 'Ball dropped', held: 'Held up'};
 
 // ---------- Sound (synthesised, no files) ----------
@@ -5542,21 +5689,32 @@ function screen(name) {
 
 // ---------- Camera ----------
 function assistYaw(W) {
-  const me = A(W, W.me), D = DRILLS[W.drill], f = W.ball.flight;
-  let pts = D.poi(W);
-  if (f && f.to === W.me) { const b = ballPos(W); pts = [{x: b[0], z: b[2]}] }
-  else if (W.decision && D.role === 'attack') { const h = holderOf(W); if (f) pts = [A(W, f.to)]; else if (h && h.id !== W.me) pts = [h] }
-  else if (W.decision) { const h = holderOf(W); pts = [f ? A(W, f.to) : h] }
-  // Swivel toward teammates: centre on the spread of defender + runners, but never let the key defender leave the frame
-  const ang = pts.map(p => clamp(Math.atan2(p.x - me.x, p.z - me.z), -1.95, 1.95));
-  const half = S.fov * PI / 360, lo = Math.min(...ang), hi = Math.max(...ang);
-  return clamp(clamp((lo + hi) / 2, ang[0] - half * .88, ang[0] + half * .88), -1.5, 1.5);
+  const me = A(W, W.me), D = DRILLS[W.drill], f = W.ball.flight, dir = p => Math.atan2(p.x - me.x, p.z - me.z);
+  // Ball coming to me: look at it so the catch is visible
+  if (f && f.to === W.me) { const b = ballPos(W); return clamp(dir({x: b[0], z: b[2]}), -1, 1) }
+  if (W.decision) {
+    const h = holderOf(W);
+    if (D.role !== 'attack') return clamp(dir(f ? A(W, f.to) : h) * .7, -.65, .65);
+    const tgt = f ? f.to : (me.windTo != null && W.ball.holder === me.id ? me.windTo : null);
+    if (tgt != null) return clamp(dir(A(W, tgt)) * .8, -.9, .9);   // glance at the pass on its way
+    return 0;                                              // then straighten up and run
+  }
+  // Before the call: turn only as far as needed to get defender + runners in frame (key defender always in)
+  const ang = D.poi(W).map(p => clamp(dir(p), -1.95, 1.95));
+  const h = S.fov * PI / 360 * .9, lo = Math.min(...ang), hi = Math.max(...ang);
+  let a0 = hi - h, a1 = lo + h;
+  if (a0 > a1) { const m = (lo + hi) / 2; a0 = a1 = clamp(m, ang[0] - h, ang[0] + h) }
+  const y = clamp(clamp(0, a0, a1), -.9, .9);
+  return D.fromRuck && W.drill === 'step' ? clamp(y, ang[0] - .26, ang[0] + .26) : y;   // stepping: keep your marker near the middle
 }
 function updateYaw(W, dt) {
   const kl = (keys.has('x') ? 1 : 0) - (keys.has('z') ? 1 : 0);
   G.look += ((kl * 1.0 + dragLook) - G.look) * (1 - Math.exp(-dt * 10));
   const base = S.assist ? assistYaw(W) : (W.ball.flight && W.ball.flight.to === W.me ? assistYaw(W) : 0);
-  G.yaw += (clamp(base + G.look, -1.5, 1.5) - G.yaw) * (1 - Math.exp(-dt * 6.5));
+  const target = clamp(base + G.look, -1.3, 1.3);
+  // Turning toward something is quick; settling back to straight is gentler
+  const rate = Math.abs(target) < Math.abs(G.yaw) ? 3.2 : 6;
+  G.yaw += (target - G.yaw) * (1 - Math.exp(-dt * rate));
 }
 
 // ---------- Snapshot of a world for rendering / replay ----------
@@ -5571,6 +5729,7 @@ function snap(W) {
     const look = opp || incoming ? Math.atan2(bx - a.x, bz - a.z) : a.head;
     const tgt = ct && ct.by === a.id ? A(W, ct.on) : null;
     const dh = h ? hyp(h.x - a.x, h.z - a.z) : 99;
+    if (a.ruck) { players.push({id: a.id, x: a.x, z: a.z, vx: 0, vz: 0, head: a.head, look: a.head, speed: 0, phase: 0, kit: a.kit === 'us' ? 'us' : 'them', tw: 0, crouch: 1, ready: 0, reach: 0, holder: false, winding: 0, windSide: 0, wrap: 0, brace: 0, fall: 0, target: null, ruck: true}); continue }
     players.push({
       id: a.id, x: a.x, z: a.z, vx: a.vx, vz: a.vz, head: a.head, look, speed: sp, phase: a.phase || 0,
       kit: a.kit === 'us' ? 'us' : 'them', tw: a.twv || 0,
@@ -5601,6 +5760,7 @@ function drawFrame(fr, opt = {}) {
   if (opt.noMe) fr.meBody = null;
   R3.render(fr);
   R.begin(fr);
+  { const D = DRILLS[G.drill]; if (D && D.gainline != null && S.labels && !opt.noMe) R.groundLine(D.gainline, 'advantage line') }
   if (fr.pre && !opt.replay) for (const p of fr.players) if (p.key) { const t = (TOUCH ? '' : p.key + '  ') + p.label.toLowerCase(); if (!R.edgeChip(p.x, p.z, t) && S.labels) R.chip(p.x, p.z, t, {fg: '#f2c230'}) }
   if (opt.cues) for (const p of fr.players) if (p.id === fr.keyDef || (opt.cueIds || []).includes(p.id)) {
     const sp = hyp(p.vx, p.vz); if (sp > .4) R.groundArrow(p.x, p.z, p.vx * .45, p.vz * .45, 'rgba(242,194,48,.95)');
@@ -5625,7 +5785,7 @@ function buildHome() {
 // Coach's chalkboard diagram: O attackers, X defenders, arrows for the options
 function chalkDiagram(cv, id) {
   const g = cv.getContext('2d'), W = makeWorld(id, id === 'pod' ? 4 : 11, 1, {code: S.code}), D = DRILLS[id];
-  const w = cv.width, h = cv.height, ag = W.agents.filter(a => !(a.ghost && a.label === '9') || true);
+  const w = cv.width, h = cv.height, ag = W.agents.filter(a => !a.ruck);
   const flip = D.role === 'defence' ? -1 : 1, s = W.p.s;
   const xs = ag.map(a => a.x * s), zs = ag.map(a => a.z * flip);
   const minX = Math.min(...xs) - 2, maxX = Math.max(...xs) + 2, minZ = Math.min(...zs) - 2, maxZ = Math.max(...zs) + 3;
@@ -5646,7 +5806,12 @@ function chalkDiagram(cv, id) {
   const me = A(W, W.me), mp = P(me);
   // option arrows from the ball carrier to each runner
   for (const a of ag) if (a.key && D.role === 'attack') { const p = P(a); arrow(mp, [p[0], p[1] - 4], 'rgba(242,194,48,.85)', [6, 6], (p[0] - mp[0]) * .1) }
-  for (const a of ag) if (a.team === 'A' && !a.ghost) { const p = P(a); arrow([p[0], p[1] - 12], [p[0] + (a.key && id === 'pod' && a.label === 'SHORT' ? -14 : 0), p[1] - 46], chalk(.55)) }
+  if (D.fromRuck && D.options.some(o => o.id === 'left')) {   // step arrows: straight at him, then off one foot either way
+    for (const k of [-1, 1]) { const mid = [mp[0], mp[1] - 26]; stroke([[mp[0], mp[1] - 12], mid], 'rgba(242,194,48,.85)', 2.4, [6, 6]); arrow(mid, [mid[0] + k * 24, mid[1] - 26], 'rgba(242,194,48,.85)', [6, 6], -k * 4) }
+    const rk = W.agents.filter(a => a.ruck), cx = rk.reduce((t, a) => t + a.x, 0) / rk.length, cz = rk.reduce((t, a) => t + a.z, 0) / rk.length, [rx, ry] = P({x: cx, z: cz});
+    g.fillStyle = chalk(.35); g.beginPath(); g.ellipse(rx, ry, 13, 8, 0, 0, 7); g.fill();
+  }
+  for (const a of ag) if (a.team === 'A' && !a.ghost && !(D.fromRuck && a.id === W.me && D.options.some(o => o.id === 'left'))) { const p = P(a); arrow([p[0], p[1] - 12], [p[0] + (a.key && id === 'pod' && a.label === 'SHORT' ? -14 : 0), p[1] - 46], chalk(.55)) }
   if (D.role === 'defence') { const c = P(A(W, 1)), sp = P(A(W, 2)); arrow(c, [sp[0], sp[1] + 4], 'rgba(242,194,48,.85)', [6, 6], 12) }
   for (const a of ag) {
     const [x, y] = P(a), r = 8.5;
@@ -5708,7 +5873,7 @@ function newRep(sameSeed = false) {
   $('repText').textContent = `Rep ${Math.min(i + 1, G.sess.n)} of ${G.sess.n}`;
   $('dots').innerHTML = Array.from({length: G.sess.n}, (_, k) => `<i class="${k < i ? (G.sess.reps[k].good ? 'ok' : 'no') : k === i ? 'now' : ''}"></i>`).join('');
   $('hudMode').textContent = {live: 'Live', freeze: 'Freeze', blackout: 'Blackout'}[S.mode] + ', ' + (S.speed === 1 ? 'match pace' : Math.round(S.speed * 100) + '% pace');
-  banner('Set', D.role === 'defence' ? 'Hold your spacing' : G.drill === 'pod' ? 'Eyes on the 9' : 'Eyes up');
+  banner('Set', D.role === 'defence' ? 'Hold your spacing' : G.drill === 'pod' || D.fromRuck ? 'Eyes on the 9' : 'Eyes up');
   hint(); $('hint').hidden = i > 1;
 }
 function pickFreeze(tl) {
@@ -5813,9 +5978,11 @@ function grade() {
     const nowOpen = opts.filter(o => d.ev[o].ok);
     if (nowOpen.length) { verdict = 'Wrong read'; why = `${optOf(G.drill, nowOpen[0]).label} was on when you called it.` }
     else {
+      // Prefer talking about the option you chose, if it had a window at all
+      const mine = f => f.ok[d.id], pick = (fs, last) => { const m = fs.filter(mine); const f = m.length ? m[last ? m.length - 1 : 0] : fs[last ? fs.length - 1 : 0]; return [f, f.ok[d.id] ? d.id : openAt(f)[0]] };
       const later = frames.filter(f => f.t > d.t + .02 && openAt(f).length), earlier = frames.filter(f => f.t < d.t - .02 && openAt(f).length);
-      if (later.length) { const f = later[0]; verdict = 'Too early'; why = `${optOf(G.drill, openAt(f)[0]).label} opened at ${fmtM(f.dist)}. You called it at ${fmtM(d.dist)}.` }
-      else if (earlier.length) { const f = earlier[earlier.length - 1]; verdict = 'Too late'; why = `${optOf(G.drill, openAt(f)[0]).label} was on until ${fmtM(f.dist)}. You called it at ${fmtM(d.dist)}.` }
+      if (later.length && (later.some(mine) || !earlier.some(mine))) { const [f, o] = pick(later, false); verdict = 'Too early'; why = `${optOf(G.drill, o).label} opened at ${fmtM(f.dist)}. You called it at ${fmtM(d.dist)}.` }
+      else if (earlier.length) { const [f, o] = pick(earlier, true); verdict = 'Too late'; why = `${optOf(G.drill, o).label} was on until ${fmtM(f.dist)}. You called it at ${fmtM(d.dist)}.` }
       else { verdict = 'Nothing was on'; why = 'No option worked from that moment.' }
     }
   }
@@ -5841,6 +6008,7 @@ function showResult(g, rep) {
   if (d && d.id) facts.push([optOf(G.drill, d.id).label, 'your call']);
   if (d) facts.push([fmtM(d.dist), 'when you called it']);
   if (rep.ms != null) facts.push([Math.round(rep.ms) + ' ms', d.rt != null ? 'to decide' : 'after the cue']);
+  if (D.gainline != null && W.outcome && W.outcome.z != null && ['tackle', 'break'].includes(W.outcome.kind)) { const m = (W.outcome.z - D.gainline) * W.dir; facts.push([(m >= 0 ? '+' : '') + m.toFixed(1) + ' m', W.outcome.kind === 'break' ? 'over the advantage line, and away' : m >= 0 ? 'over the advantage line' : 'short of the advantage line']) }
   $('facts').innerHTML = facts.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('');
   // option windows
   const fr = g.frames.filter(f => f.t <= (W.outcome?.t ?? 99));
@@ -5882,11 +6050,11 @@ function drawMap() {
   g.fillStyle = '#24372c'; g.fillRect(0, 0, w, h);
   g.strokeStyle = 'rgba(236,238,230,.12)'; g.lineWidth = 1;
   for (let z = Math.ceil(minZ / 5) * 5; z < maxZ; z += 5) { const y = P(0, z * flip)[1]; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke() }
-  const col = p => p.team === 'A' ? '#6aa0ff' : '#ff8b7f';
+  const col = p => p.kit === 'us' ? '#6aa0ff' : '#ff8b7f';
   const trail = (get, c) => { g.strokeStyle = c; g.lineWidth = 2.5; g.globalAlpha = .55; g.beginPath(); for (let i = 0; i <= idx; i++) { const [x, z] = get(H[i]); const [a, b] = P(x, z); i ? g.lineTo(a, b) : g.moveTo(a, b) } g.stroke(); g.globalAlpha = 1 };
   trail(h => [h.cx, h.cz], '#f2c230');
-  f.players.forEach((p, j) => trail(h => [h.players[j].x, h.players[j].z], col(p)));
-  for (const p of f.players) { const [a, b] = P(p.x, p.z); g.fillStyle = col(p); g.beginPath(); g.arc(a, b, 7, 0, 7); g.fill() }
+  f.players.forEach((p, j) => { if (!p.ruck) trail(h => [h.players[j].x, h.players[j].z], col(p)) });
+  for (const p of f.players) { if (p.ruck) continue; const [a, b] = P(p.x, p.z); g.fillStyle = col(p); g.beginPath(); g.arc(a, b, 7, 0, 7); g.fill() }
   { const [a, b] = P(f.cx, f.cz); g.fillStyle = '#f2c230'; g.beginPath(); g.arc(a, b, 8, 0, 7); g.fill(); g.fillStyle = '#2a2206'; g.font = `700 10px ${FONT}`; g.textAlign = 'center'; g.fillText('YOU', a, b + 3.5) }
   { const [a, b] = P(f.ball.hand ? f.cx : f.ball.x, f.ball.hand ? f.cz : f.ball.z); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(a, b, 3.5, 5.5, .5, 0, 7); g.fill() }
   g.fillStyle = 'rgba(236,238,230,.75)'; g.font = `600 13px ${FONT}`; g.textAlign = 'left'; g.fillText((f.t - H[0].t).toFixed(2) + ' s', 10, 20);
@@ -6011,6 +6179,9 @@ function pollPad() {
     if (hit(9)) G.phase === 'paused' ? resume() : pause();
   } else if (hit(0)) { if (G.screen === 'brief' || G.screen === 'summary') startSession() }
 }
+{ const iOS = /iPhone|iPod/.test(navigator.userAgent), standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  let framed = true; try { framed = window.top !== window } catch (e) {}
+  if (iOS && !standalone && !framed) $('iosTip').hidden = false }
 async function toggleFull() { try { if (document.fullscreenElement) await document.exitFullscreen(); else await $('app').requestFullscreen() } catch (e) {} }
 
 // ---------- Wiring ----------
